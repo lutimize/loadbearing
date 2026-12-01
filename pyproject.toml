@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loadbearing"
+version = "0.1.0"
+description = "Ask the graph before you (or your coding agent) delete, hide or change something a contest still needs. Built on Relate by Neo4j."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["relate-db==1.2.0"]
+
+[project.scripts]
+loadbearing = "loadbearing.cli:main"
+loadbearing-hook = "loadbearing.hook:main"
+
+[tool.setuptools]
+packages = ["loadbearing"]
+
+[tool.setuptools.package-data]
+loadbearing = ["web/index.html"]

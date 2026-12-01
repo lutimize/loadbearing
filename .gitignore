@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.egg-info/
+build/
+# Relate writer/lock markers are per-process, not part of the graph
+store/.cypherlite.*
+store/wal/.cypherlite.*
+store/.relate/

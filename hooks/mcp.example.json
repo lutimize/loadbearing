@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "loadbearing-graph": {
+      "command": "relate",
+      "args": ["serve", "--database", "./store", "--mcp", "stdio", "--read-only"]
+    }
+  }
+}

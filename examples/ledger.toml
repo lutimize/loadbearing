@@ -1,0 +1,268 @@
+# Loadbearing demo ledger.
+#
+# A maker who enters many contests and hackathons keeps promises that outlive
+# the deadline: "keep the repo public through judging", "the demo URL must keep
+# working until results", "do not publish the film before the results".
+# This file records those promises and what each submitted thing depends on.
+#
+# Everything here is FICTIONAL demo data except the Relate by Neo4j Hackathon
+# contest, whose rules are quoted from https://relate.devpost.com/rules.
+# Rule kinds: KEEP_PUBLIC, KEEP_RUNNING, FREEZE, NO_PUBLIC_BEFORE, EXCLUSIVE, ATTEND.
+# Actions:    delete, make_private, stop, modify, publish.
+
+[maker]
+name = "Demo maker (fictional)"
+
+# ------------------------------------------------------------------ contests
+
+[[contest]]
+id = "relate-hackathon"
+name = "Relate by Neo4j Hackathon"
+url = "https://relate.devpost.com/rules"
+fictional = false
+results = 2026-12-17
+
+  [[contest.rule]]
+  kind = "KEEP_PUBLIC"
+  applies_to = ["repo"]
+  until = 2026-12-17
+  says = "must remain public with that tag through the end of judging and the winner announcement"
+  basis = "stated"
+
+  [[contest.rule]]
+  kind = "KEEP_PUBLIC"
+  applies_to = ["video"]
+  until = 2026-12-17
+  says = "The video must be accessible to judges without a login or payment."
+  basis = "stated; end date assumed = winner announcement"
+
+[[contest]]
+id = "harbor-light"
+name = "Harbor Light Short Film Award (fictional)"
+results = 2027-01-20
+
+  [[contest.rule]]
+  kind = "NO_PUBLIC_BEFORE"
+  scope = "work"
+  applies_to = ["drive_file"]
+  until = 2027-01-20
+  says = "Films must not be published online before the results are announced."
+
+  [[contest.rule]]
+  kind = "EXCLUSIVE"
+  scope = "work"
+  applies_to = ["drive_file"]
+  until = 2027-01-20
+  says = "Entries must not be submitted to any other contest."
+
+  [[contest.rule]]
+  kind = "KEEP_PUBLIC"
+  applies_to = ["drive_file"]
+  until = 2027-01-20
+  says = "The download link must stay open until judging ends."
+
+  [[contest.rule]]
+  kind = "ATTEND"
+  on = 2027-01-27
+  place = "Harbor Light Cinema"
+  says = "Winners must attend the award ceremony in person."
+
+[[contest]]
+id = "green-campus"
+name = "Green Campus Shorts Challenge (fictional)"
+results = 2027-01-10
+
+  [[contest.rule]]
+  kind = "KEEP_PUBLIC"
+  applies_to = ["video"]
+  until = 2027-01-10
+  says = "Your Short must stay public with the challenge hashtag until results."
+
+  [[contest.rule]]
+  kind = "ATTEND"
+  on = 2027-01-27
+  place = "Campus Hall"
+  says = "Finalists present their Short at the closing event."
+
+[[contest]]
+id = "civic-sprint"
+name = "Civic Data Sprint (fictional)"
+results = 2027-01-15
+
+  [[contest.rule]]
+  kind = "KEEP_RUNNING"
+  applies_to = ["deploy"]
+  until = 2027-01-15
+  says = "The demo URL must keep working until results."
+
+  [[contest.rule]]
+  kind = "FREEZE"
+  applies_to = ["repo"]
+  until = 2027-01-15
+  says = "No commits after the submission deadline; judges review the submitted state."
+
+  [[contest.rule]]
+  kind = "KEEP_PUBLIC"
+  applies_to = ["repo", "video"]
+  until = 2027-01-15
+  says = "Repository and video links must stay public until results."
+
+[[contest]]
+id = "autumn-jam"
+name = "Autumn Data Jam (fictional, finished)"
+results = 2026-11-20
+
+  [[contest.rule]]
+  kind = "KEEP_RUNNING"
+  applies_to = ["deploy"]
+  until = 2026-11-20
+  says = "Keep your demo online until results."
+
+  [[contest.rule]]
+  kind = "KEEP_PUBLIC"
+  applies_to = ["repo"]
+  until = 2026-11-20
+  says = "Keep your repository public until results."
+
+# ------------------------------------------------------------------- entries
+
+[[entry]]
+id = "loadbearing@relate"
+contest = "relate-hackathon"
+title = "Loadbearing"
+submitted = 2026-12-11
+showcases = ["gh:loadbearing", "yt:loadbearing-demo"]
+
+[[entry]]
+id = "rain@harbor"
+contest = "harbor-light"
+title = "Rain on the Pier (film)"
+submitted = 2026-11-30
+showcases = ["drive:rain-master"]
+
+[[entry]]
+id = "rain@green"
+contest = "green-campus"
+title = "Rain on the Pier (Short)"
+submitted = 2026-12-05
+showcases = ["yt:rain-short"]
+
+[[entry]]
+id = "binday@civic"
+contest = "civic-sprint"
+title = "Bin Day"
+submitted = 2026-12-01
+showcases = ["gh:binday", "web:binday", "yt:binday-demo"]
+
+[[entry]]
+id = "leafcount@autumn"
+contest = "autumn-jam"
+title = "Leafcount"
+submitted = 2026-10-30
+showcases = ["gh:leafcount", "web:leafcount"]
+
+# ----------------------------------------------------------------- artifacts
+# locators: strings an agent might type (repo slug, URL, local path).
+
+[[artifact]]
+id = "gh:loadbearing"
+kind = "repo"
+title = "loadbearing repo"
+url = "https://github.com/demo-maker/loadbearing"
+locators = ["demo-maker/loadbearing", "github.com/demo-maker/loadbearing"]
+
+[[artifact]]
+id = "yt:loadbearing-demo"
+kind = "video"
+title = "Loadbearing demo video"
+url = "https://youtu.be/LOADBEARING"
+locators = ["youtu.be/LOADBEARING"]
+
+[[artifact]]
+id = "drive:rain-master"
+kind = "drive_file"
+title = "rain-on-the-pier-master.mov (Drive link)"
+locators = ["rain-on-the-pier-master.mov", "~/footage/rain-on-the-pier-master.mov"]
+work = "rain-on-the-pier"
+
+[[artifact]]
+id = "yt:rain-short"
+kind = "video"
+title = "Rain on the Pier, YouTube Short"
+url = "https://youtube.com/shorts/RAINSHORT"
+locators = ["youtube.com/shorts/RAINSHORT"]
+work = "rain-on-the-pier"
+
+[[artifact]]
+id = "gh:binday"
+kind = "repo"
+title = "binday repo"
+url = "https://github.com/demo-maker/binday"
+locators = ["demo-maker/binday", "github.com/demo-maker/binday", "~/projects/binday"]
+
+[[artifact]]
+id = "web:binday"
+kind = "deploy"
+title = "binday demo site"
+url = "https://binday.example.app"
+locators = ["binday.example.app"]
+
+[[artifact]]
+id = "yt:binday-demo"
+kind = "video"
+title = "Bin Day demo video"
+url = "https://youtu.be/BINDAY"
+locators = ["youtu.be/BINDAY"]
+
+[[artifact]]
+id = "gh:leafcount"
+kind = "repo"
+title = "leafcount repo"
+url = "https://github.com/demo-maker/leafcount"
+locators = ["demo-maker/leafcount", "github.com/demo-maker/leafcount", "~/projects/leafcount"]
+
+[[artifact]]
+id = "web:leafcount"
+kind = "deploy"
+title = "leafcount demo site"
+url = "https://leafcount.example.app"
+locators = ["leafcount.example.app"]
+
+[[artifact]]
+id = "db:autumn-pg"
+kind = "database"
+title = "autumn-jam Postgres (free tier)"
+locators = ["autumn-pg", "autumn-jam-db"]
+lapses_on = 2027-01-05
+lapse_note = "The maker noted that this free-tier database expires on 2027-01-05."
+
+[[work]]
+id = "rain-on-the-pier"
+title = "Rain on the Pier"
+
+# -------------------------------------------------------------- dependencies
+# from DEPENDS_ON to. `carries` = actions on `to` that break `from`.
+
+[[dependency]]
+from = "gh:loadbearing"
+to = "yt:loadbearing-demo"
+carries = ["delete", "make_private"]
+why = "the README embeds the demo video"
+
+[[dependency]]
+from = "web:leafcount"
+to = "db:autumn-pg"
+carries = ["delete", "stop"]
+why = "leafcount reads its tree counts from this database"
+
+[[dependency]]
+from = "web:binday"
+to = "db:autumn-pg"
+carries = ["delete", "stop"]
+why = "Bin Day reused the autumn database for its collection schedule table"
+
+[[dependency]]
+from = "yt:binday-demo"
+to = "web:binday"
+carries = []
+why = "the video shows the live site (a recording; it does not break)"

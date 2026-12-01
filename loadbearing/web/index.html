@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loadbearing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FBFBFA; --card:#FFFFFF; --line:#EAEAEA; --ink:#2F3437; --ink-strong:#111111; --mute:#787774;
+  --red-bg:#FDEBEC; --red:#9F2F2D; --yel-bg:#FBF3DB; --yel:#956400; --grn-bg:#EDF3EC; --grn:#346538;
+  --blu-bg:#E1F3FE; --blu:#1F6C9F;
+  --sans:'Geist','SF Pro Display','Helvetica Neue',Arial,sans-serif;
+  --serif:'Newsreader','Iowan Old Style',Georgia,serif;
+  --mono:'Geist Mono','SF Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:-20% -10% auto auto;width:60vw;height:60vw;pointer-events:none;
+  background:radial-gradient(circle,rgba(214,190,150,.08),transparent 60%);z-index:0}
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:56px 24px 96px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding-bottom:40px;border-bottom:1px solid var(--line)}
+h1{font:500 56px/1.05 var(--serif);letter-spacing:-.03em;margin:0;color:var(--ink-strong)}
+.lede{margin:10px 0 0;color:var(--mute);max-width:560px}
+.meta{font:12px/1.5 var(--mono);color:var(--mute)}
+label.small{display:block;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+input[type=date],select{font:14px var(--mono);color:var(--ink-strong);background:var(--card);border:1px solid var(--line);
+  border-radius:6px;padding:9px 10px;min-width:0}
+section{padding-top:56px}
+h2{font:500 30px/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 6px;color:var(--ink-strong)}
+.sub{color:var(--mute);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}
+.controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:end}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 13px var(--mono);border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:6px;padding:9px 12px;cursor:pointer;transition:background .15s}
+.seg button[aria-pressed=true]{background:var(--ink-strong);color:#fff;border-color:var(--ink-strong)}
+.seg button:active{transform:scale(.98)}
+.verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin:28px 0 8px}
+.badge{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 11px;border-radius:9999px}
+.b-BLOCK{background:var(--red-bg);color:var(--red)} .b-WAIT{background:var(--yel-bg);color:var(--yel)}
+.b-SAFE{background:var(--grn-bg);color:var(--grn)} .b-high{background:var(--red-bg);color:var(--red)}
+.b-medium{background:var(--yel-bg);color:var(--yel)} .b-info{background:var(--blu-bg);color:var(--blu)}
+.headline{font:400 24px/1.25 var(--serif);color:var(--ink-strong);letter-spacing:-.01em}
+.hold{border-top:1px solid var(--line);padding:20px 0 4px}
+.hold .who{font-weight:600;color:var(--ink-strong)}
+.hold blockquote{margin:8px 0 14px;font:italic 400 18px/1.4 var(--serif);color:var(--ink)}
+.basis{font:12px var(--mono);color:var(--mute)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.node{font:13px/1.3 var(--sans);border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:#F9F9F8}
+.node small{display:block;font:500 10px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.node.target{border-color:var(--ink-strong);background:#fff}
+.rel{font:11px/1.3 var(--mono);color:var(--mute);padding:0 4px;max-width:220px}
+.rel b{color:var(--ink);font-weight:500}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bento .card{grid-column:span 3;padding:24px}
+.bento .card.wide{grid-column:span 4} .bento .card.narrow{grid-column:span 2}
+.finding h3{font:500 19px/1.25 var(--serif);margin:12px 0 8px;color:var(--ink-strong)}
+.finding p{margin:0 0 14px;color:var(--ink);font-size:14px}
+.path{font:11.5px/1.6 var(--mono);color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.timeline{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 112px;gap:16px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover .ttl{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px}
+.ttl{font-size:14px} .ttl small{display:block;font:11px var(--mono);color:var(--mute)}
+.track{position:relative;height:10px;background:#F3F2EF;border-radius:3px;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;left:0;background:#2F3437;border-radius:3px}
+.when{font:12px var(--mono);text-align:right}
+.when.now{color:var(--grn)}
+svg text{font-family:var(--sans)}
+.gwrap{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font:11px var(--mono);color:var(--mute);margin-top:12px}
+.err{color:var(--red);font:13px var(--mono)}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){
+  h1{font-size:42px} .controls{grid-template-columns:1fr}
+  .bento .card,.bento .card.wide,.bento .card.narrow{grid-column:span 6}
+  .row{grid-template-columns:1fr 96px} .row .track{grid-column:1 / -1;order:3}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="fade">
+    <div>
+      <h1>Loadbearing</h1>
+      <p class="lede">Every repo, video and demo you submitted is holding up a promise. Ask the graph before you, or your agent, delete it.</p>
+    </div>
+    <div>
+      <label class="small" for="on">As of</label>
+      <input type="date" id="on">
+      <div class="meta" id="stats" style="margin-top:8px"></div>
+    </div>
+  </header>
+
+  <section class="fade" id="check">
+    <h2>Check an action</h2>
+    <p class="sub">Relate walks every rule that binds the thing, the work it is a rendition of, or anything that depends on it.</p>
+    <div class="card">
+      <div class="controls">
+        <div><label class="small" for="art">Thing</label><select id="art" style="width:100%"></select></div>
+        <div><span class="small" style="display:block;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px">Action</span>
+          <div class="seg" id="acts" role="group" aria-label="Action"></div></div>
+      </div>
+      <div id="result"></div>
+    </div>
+  </section>
+
+  <section class="fade">
+    <h2>Promises that cannot all be kept</h2>
+    <p class="sub">Found by graph patterns across contests, not by reading one rulebook at a time.</p>
+    <div class="bento" id="lint"></div>
+  </section>
+
+  <section class="fade">
+    <h2>When can each thing go?</h2>
+    <p class="sub">The bar runs from the as-of date to the last day a promise still needs it. Click a row to check it.</p>
+    <div class="card"><div class="timeline" id="cleanup"></div></div>
+  </section>
+
+  <section class="fade">
+    <h2>The graph</h2>
+    <p class="sub">Contests, the entries submitted to them, what each entry showcases, and what that depends on. The checked path is drawn dark.</p>
+    <div class="card gwrap"><svg id="graph" role="img" aria-label="Graph of contests, entries and artifacts"></svg>
+      <div class="legend"><span>SUBMITTED_TO</span><span>SHOWCASES</span><span>DEPENDS_ON</span><span>RENDITION_OF</span></div></div>
+  </section>
+</main>
+<script>
+const ACTIONS = ["delete","make_private","stop","modify","publish"];
+const state = {id:null, action:"delete", on:null, graph:null, lastChain:[]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path){ const r = await fetch(path); const j = await r.json(); if(!r.ok) throw new Error(j.error||r.status); return j; }
+const qs = () => "on=" + encodeURIComponent(state.on);
+
+function chainHTML(chain){
+  return '<div class="chain">' + chain.map((c,i) => {
+    if (c.rel) { const back = c.rel === "RENDITION_OF";
+      return `<span class="rel">${back?"&larr;":""}<b>${esc(c.rel)}</b>${back?"":"&rarr;"}${c.why?"<br>"+esc(c.why):""}</span>`; }
+    return `<span class="node${i===chain.length-1?" target":""}"><small>${esc(c.label)}</small>${esc(c.title)}</span>`;
+  }).join("") + "</div>";
+}
+
+async function runCheck(){
+  if (!state.id) return;
+  const box = $("#result");
+  try {
+    const r = await api(`/api/check?id=${encodeURIComponent(state.id)}&action=${state.action}&${qs()}`);
+    const a = r.artifact;
+    const head = {BLOCK:`Do not ${r.action.replace("_"," ")} ${esc(a.title)} yet.`,
+                  WAIT:`${esc(a.title)} is free today, but a promise starts later.`,
+                  SAFE:`Nothing still needs ${esc(a.title)} for this action.`}[r.verdict];
+    let html = `<div class="verdict"><span class="badge b-${r.verdict}">${r.verdict}</span><span class="headline">${head}</span></div>`;
+    html += r.verdict === "SAFE" ? `<p class="basis">Checked ${r.action} on ${r.on}.</p>`
+                                 : `<p class="basis">Safe from ${r.safe_from}</p>`;
+    const holds = r.active.map(h => [h,"Held by"]).concat(r.upcoming.map(h => [h,"Will be held by"]));
+    state.lastChain = [];
+    for (const [h,lab] of holds){
+      state.lastChain.push(...h.chain.filter(c => c.id).map(c => c.id));
+      html += `<div class="hold"><div><span class="basis">${lab}</span> <span class="who">${esc(h.contest)}</span>
+        <span class="basis"> ${h.kind} ${h.start} to ${h.until} &middot; ${esc(h.basis)}</span></div>
+        <blockquote>&ldquo;${esc(h.says)}&rdquo;</blockquote>${chainHTML(h.chain)}</div>`;
+    }
+    box.innerHTML = html;
+    drawGraph();
+  } catch(e){ box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+async function loadLint(){
+  const f = await api(`/api/lint?${qs()}`);
+  const spans = ["wide","narrow","narrow","wide"];
+  $("#lint").innerHTML = f.length ? f.map((x,i) => `<article class="card finding ${spans[i%4]}">
+      <span class="badge b-${x.severity}">${esc(x.type)}</span><h3>${esc(x.title)}</h3><p>${esc(x.detail)}</p>
+      <div class="path">${x.path.map(esc).join(" &rsaquo; ")}</div></article>`).join("")
+    : `<div class="card" style="grid-column:span 6"><span class="badge b-SAFE">clear</span> <span class="basis">No conflicting promises on or after ${state.on}.</span></div>`;
+}
+
+async function loadCleanup(){
+  const rows = await api(`/api/cleanup?${qs()}`);
+  const on = new Date(state.on), day = 864e5;
+  const max = Math.max(30, ...rows.map(r => (new Date(r.safe_from) - on)/day));
+  $("#cleanup").innerHTML = rows.map(r => {
+    const d = Math.max(0, (new Date(r.safe_from) - on)/day);
+    const now = r.verdict === "SAFE";
+    return `<div class="row" data-id="${esc(r.id)}"><div class="ttl">${esc(r.title)}<small>${esc(r.kind)}${r.held_by.length?" &middot; "+r.held_by.map(esc).join(", "):""}</small></div>
+      <div class="track"><i style="width:${(d/max*100).toFixed(1)}%"></i></div>
+      <div class="when${now?" now":""}">${now?"delete now":"from "+r.safe_from}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".row").forEach(el => el.onclick = () => {
+    state.id = el.dataset.id; state.action = "delete"; $("#art").value = state.id; drawActs(); runCheck();
+    $("#check").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  });
+}
+
+function drawActs(){
+  $("#acts").innerHTML = ACTIONS.map(a => `<button type="button" data-a="${a}" aria-pressed="${a===state.action}">${a}</button>`).join("");
+  document.querySelectorAll("#acts button").forEach(b => b.onclick = () => { state.action = b.dataset.a; drawActs(); runCheck(); });
+}
+
+function drawGraph(){
+  const g = state.graph; if (!g) return;
+  const svg = $("#graph");
+  const shown = new Set(["SUBMITTED_TO","SHOWCASES","DEPENDS_ON","RENDITION_OF"]);
+  const rels = g.relationships.filter(r => shown.has(r.type));
+  const byId = Object.fromEntries(g.nodes.map(n => [n.id, n]));
+  const showcased = new Set(rels.filter(r => r.type==="SHOWCASES").map(r => r.target));
+  const col = n => n.label==="Contest"?0 : n.label==="Entry"?1 : n.label==="Work"?3 : showcased.has(n.id)?2:3;
+  const cols = [[],[],[],[]];
+  g.nodes.filter(n => ["Contest","Entry","Artifact","Work"].includes(n.label)).forEach(n => cols[col(n)].push(n));
+  // order each column by the mean row of its neighbours in earlier columns, to keep lines short
+  const rank = {};
+  cols[0].forEach((n,i) => rank[n.id] = i);
+  for (let ci = 1; ci < 4; ci++){
+    const score = n => { const ns = rels.filter(r => r.source===n.id || r.target===n.id)
+        .map(r => r.source===n.id ? r.target : r.source).filter(id => id in rank).map(id => rank[id]);
+      return ns.length ? ns.reduce((a,b) => a+b, 0)/ns.length : 99; };
+    cols[ci].sort((a,b) => score(a) - score(b));
+    cols[ci].forEach((n,i) => rank[n.id] = i);
+  }
+  const W = 1000, rowH = 46, top = 36, colX = [20, 270, 520, 790], boxW = [220, 200, 220, 190];
+  const pos = {};
+  cols.forEach((c,ci) => c.forEach((n,i) => pos[n.id] = {x: colX[ci], y: top + i*rowH, w: boxW[ci]}));
+  const H = top + Math.max(...cols.map(c => c.length)) * rowH + 10;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+  const hot = new Set(state.lastChain);
+  const heads = ["Contest","Entry","Showcased","Depends on / work"];
+  let s = heads.map((h,i) => `<text x="${colX[i]}" y="16" font-size="10" fill="#787774" letter-spacing="1">${h.toUpperCase()}</text>`).join("");
+  for (const r of rels){
+    let a = pos[r.source], b = pos[r.target]; if (!a || !b) continue;
+    if (b.x < a.x) [a, b] = [b, a];  // draw left to right whatever the direction
+    const x1 = a.x + a.w, y1 = a.y + 15, x2 = b.x, y2 = b.y + 15;
+    let d;
+    if (x2 > x1) { const m = (x1+x2)/2; d = `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`; }
+    else { const xr = Math.max(a.x+a.w, b.x+b.w) + 30; d = `M${a.x+a.w},${y1} C${xr},${y1} ${xr},${y2} ${b.x+b.w},${y2}`; }
+    const on = hot.has(r.source) && hot.has(r.target);
+    const dash = r.type==="RENDITION_OF" ? ' stroke-dasharray="4 4"' : r.type==="DEPENDS_ON" ? ' stroke-dasharray="1 3"' : "";
+    s += `<path d="${d}" fill="none" stroke="${on?"#111":"#D9D8D4"}" stroke-width="${on?2:1}"${dash}/>`;
+  }
+  for (const [id,p] of Object.entries(pos)){
+    const n = byId[id], on = hot.has(id), sel = id === state.id;
+    const label = (n.title||id).length > 30 ? (n.title||id).slice(0,29)+"..." : (n.title||id);
+    s += `<g data-id="${esc(id)}" style="cursor:${n.label==="Artifact"?"pointer":"default"}">
+      <rect x="${p.x}" y="${p.y}" width="${p.w}" height="30" rx="6" fill="${sel?"#111":on?"#F3F2EF":"#fff"}" stroke="${on||sel?"#111":"#EAEAEA"}"/>
+      <text x="${p.x+10}" y="${p.y+19}" font-size="12" fill="${sel?"#fff":"#2F3437"}">${esc(label)}</text></g>`;
+  }
+  svg.innerHTML = s;
+  svg.querySelectorAll("g[data-id]").forEach(el => el.onclick = () => {
+    const n = byId[el.dataset.id]; if (n.label !== "Artifact") return;
+    state.id = n.id; $("#art").value = n.id; runCheck();
+  });
+}
+
+async function refresh(){ await Promise.all([runCheck(), loadLint(), loadCleanup()]); }
+
+async function init(){
+  const params = new URLSearchParams(location.search);
+  state.on = params.get("on") || new Date().toISOString().slice(0,10);
+  $("#on").value = state.on;
+  $("#on").onchange = e => { state.on = e.target.value; refresh(); };
+  state.graph = await api("/api/graph");
+  const arts = state.graph.nodes.filter(n => n.label === "Artifact");
+  $("#art").innerHTML = arts.map(a => `<option value="${esc(a.id)}">${esc(a.title)}  (${esc(a.kind)})</option>`).join("");
+  state.id = params.get("id") || arts[0].id; state.action = params.get("action") || "delete";
+  $("#art").value = state.id; $("#art").onchange = e => { state.id = e.target.value; runCheck(); };
+  $("#stats").textContent = `${state.graph.nodes.length} nodes, ${state.graph.relationships.length} relationships in Relate`;
+  drawActs(); await refresh();
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.08});
+  document.querySelectorAll(".fade").forEach((el,i) => { el.style.transitionDelay = (i*80)+"ms"; io.observe(el); });
+}
+init().catch(e => document.body.insertAdjacentHTML("afterbegin", `<p class="err">${esc(e.message)}</p>`));
+</script>
+</body>
+</html>
