@@ -2,7 +2,7 @@
 __pycache__/
 *.egg-info/
 build/
-# Relate writer/lock markers are per-process, not part of the graph
-store/.cypherlite.*
-store/wal/.cypherlite.*
-store/.relate/
+# Per-process writer markers. The .cypherlite.lock files stay tracked: they mark
+# the store's layout, and a read-only open fails without them.
+store/.cypherlite.writer
+store/wal/.cypherlite.writer
